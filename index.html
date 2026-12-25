@@ -4,17 +4,470 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="KProtect – kostenloser Familienschutz für Windows. Mit Herz und Verstand, von Familie für Familie.">
+
 <title>KProtect – Familienschutz mit Herz und Verstand</title>
+
 <style>
-:root{color-scheme:light;--green:#185c40;--dark:#173a2b;--muted:#4e6258;--line:#dce7dc;--paper:#f7f9f4;--white:#fff}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--dark);font:16px/1.65 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}a{color:var(--green)}a:focus-visible{outline:3px solid #d59b37;outline-offset:4px}header{background:#fff;border-bottom:1px solid var(--line)}.nav{max-width:1120px;margin:auto;padding:18px 24px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}.brand{font-size:25px;font-weight:850;letter-spacing:-.7px;text-decoration:none}.navlinks{display:flex;flex-wrap:wrap;gap:22px;font-size:14px;font-weight:600}.navlinks a{text-decoration:none}.hero{max-width:1120px;margin:0 auto;padding:68px 24px 58px;display:grid;grid-template-columns:1.35fr 1fr;gap:50px;align-items:center}.hero h1{font-size:clamp(38px,5.4vw,70px);letter-spacing:-.055em;line-height:1.04;margin:0 0 22px}.hero p{font-size:19px;color:var(--muted);max-width:610px}.hero .tagline{font-size:16px;color:var(--green);font-weight:750;margin:0 0 12px}.hero img{width:100%;max-width:340px;max-height:340px;object-fit:contain;display:block;margin:auto;filter:drop-shadow(0 18px 20px #173a2b18)}.portrait{min-height:320px;background:radial-gradient(ellipse at center,#e1f1d8 0%,#edf4e9 59%,transparent 73%);display:flex;align-items:center;justify-content:center}.actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:27px}.button{background:var(--green);color:white;display:inline-block;text-decoration:none;font-weight:700;border-radius:10px;padding:13px 22px}.button:hover{background:#10452f}.small{color:var(--muted);font-size:13px!important}.section{max-width:1120px;margin:0 auto;padding:28px 24px 48px}.section h2{font-size:30px;letter-spacing:-.045em;line-height:1.2;margin:0 0 20px}.features{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.feature,.info{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:24px}.feature h3{margin:0 0 6px;font-size:18px;line-height:1.35}.feature p,.info p{margin:0;color:var(--muted)}.info p+p{margin-top:13px}.google .info{border-left:4px solid var(--green)}.legal-links{display:flex;flex-wrap:wrap;gap:12px 24px}.legal-links a{font-weight:650}footer{background:#e8eee6;border-top:1px solid var(--line)}.foot{max-width:1120px;margin:auto;padding:28px 24px;color:var(--muted);display:flex;gap:18px;justify-content:space-between;flex-wrap:wrap}.foot p{margin:0}@media(max-width:720px){.hero{grid-template-columns:1fr;padding-top:36px;gap:16px}.portrait{min-height:0;order:-1}.hero img{max-width:200px;max-height:200px}.features{grid-template-columns:1fr}.section{padding-bottom:32px}.navlinks{gap:15px}.hero h1{font-size:43px}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}</style>
+:root {
+    color-scheme: light;
+    --green: #185c40;
+    --dark: #173a2b;
+    --muted: #4e6258;
+    --line: #dce7dc;
+    --paper: #f7f9f4;
+    --white: #fff;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--dark);
+    font: 16px/1.65 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+a {
+    color: var(--green);
+}
+
+a:focus-visible {
+    outline: 3px solid #d59b37;
+    outline-offset: 4px;
+}
+
+header {
+    background: #fff;
+    border-bottom: 1px solid var(--line);
+}
+
+.nav {
+    max-width: 1120px;
+    margin: auto;
+    padding: 18px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+.brand {
+    font-size: 25px;
+    font-weight: 850;
+    letter-spacing: -.7px;
+    text-decoration: none;
+}
+
+.navlinks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 22px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.navlinks a {
+    text-decoration: none;
+}
+
+.hero {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 68px 24px 58px;
+    display: grid;
+    grid-template-columns: 1.35fr 1fr;
+    gap: 50px;
+    align-items: center;
+}
+
+.hero h1 {
+    font-size: clamp(38px, 5.4vw, 70px);
+    letter-spacing: -.055em;
+    line-height: 1.04;
+    margin: 0 0 22px;
+}
+
+.hero p {
+    font-size: 19px;
+    color: var(--muted);
+    max-width: 610px;
+}
+
+.hero .tagline {
+    font-size: 16px;
+    color: var(--green);
+    font-weight: 750;
+    margin: 0 0 12px;
+}
+
+.hero img {
+    width: 100%;
+    max-width: 340px;
+    max-height: 340px;
+    object-fit: contain;
+    display: block;
+    margin: auto;
+    filter: drop-shadow(0 18px 20px #173a2b18);
+}
+
+.portrait {
+    min-height: 320px;
+    background: radial-gradient(
+        ellipse at center,
+        #e1f1d8 0%,
+        #edf4e9 59%,
+        transparent 73%
+    );
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    margin-top: 27px;
+}
+
+.button {
+    background: var(--green);
+    color: white;
+    display: inline-block;
+    text-decoration: none;
+    font-weight: 700;
+    border-radius: 10px;
+    padding: 13px 22px;
+}
+
+.button:hover {
+    background: #10452f;
+}
+
+.small {
+    color: var(--muted);
+    font-size: 13px !important;
+}
+
+.section {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 28px 24px 48px;
+}
+
+.section h2 {
+    font-size: 30px;
+    letter-spacing: -.045em;
+    line-height: 1.2;
+    margin: 0 0 20px;
+}
+
+.features {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.feature,
+.info {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 24px;
+}
+
+.feature h3 {
+    margin: 0 0 6px;
+    font-size: 18px;
+    line-height: 1.35;
+}
+
+.feature p,
+.info p {
+    margin: 0;
+    color: var(--muted);
+}
+
+.info p + p {
+    margin-top: 13px;
+}
+
+.google .info {
+    border-left: 4px solid var(--green);
+}
+
+.legal-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 24px;
+}
+
+.legal-links a {
+    font-weight: 650;
+}
+
+footer {
+    background: #e8eee6;
+    border-top: 1px solid var(--line);
+}
+
+.foot {
+    max-width: 1120px;
+    margin: auto;
+    padding: 28px 24px;
+    color: var(--muted);
+    display: flex;
+    gap: 18px;
+    justify-content: space-between;
+    flex-wrap: wrap;
+}
+
+.foot p {
+    margin: 0;
+}
+
+@media (max-width: 720px) {
+    .hero {
+        grid-template-columns: 1fr;
+        padding-top: 36px;
+        gap: 16px;
+    }
+
+    .portrait {
+        min-height: 0;
+        order: -1;
+    }
+
+    .hero img {
+        max-width: 200px;
+        max-height: 200px;
+    }
+
+    .features {
+        grid-template-columns: 1fr;
+    }
+
+    .section {
+        padding-bottom: 32px;
+    }
+
+    .navlinks {
+        gap: 15px;
+    }
+
+    .hero h1 {
+        font-size: 43px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        scroll-behavior: auto;
+    }
+}
+</style>
 </head>
+
 <body>
-<header><nav class="nav" aria-label="Hauptnavigation"><a class="brand" href="./">KProtect</a><div class="navlinks"><a href="#schutz">Funktionen</a><a href="#google">Google-Verbindung</a><a href="#datenschutz">Datenschutz</a><a href="mailto:kprotect.app@gmail.com">Kontakt</a></div></nav></header>
+
+<header>
+    <nav class="nav" aria-label="Hauptnavigation">
+        <a class="brand" href="./">KProtect</a>
+
+        <div class="navlinks">
+            <a href="#schutz">Funktionen</a>
+            <a href="#google">Google-Verbindung</a>
+            <a href="#datenschutz">Datenschutz</a>
+            <a href="mailto:kprotect.app@gmail.com">Kontakt</a>
+        </div>
+    </nav>
+</header>
+
 <main>
-<section class="hero"><div><p class="tagline">Von Familie für Familie.</p><h1>Ein sichereres digitales Zuhause.</h1><p>KProtect ist ein kostenloses Schutzprogramm für Windows. Unser freundlicher Begleiter Kay hilft Familien dabei, das Internet bewusst und sicherer zu nutzen.</p><div class="actions"><a class="button" href="https://github.com/KProtectFamily/KProtect-Updates/releases/latest">Windows-Download</a><a href="#schutz">KProtect kennenlernen</a></div><p class="small">Für Windows · Für den vollständigen Browser-Schutz wird die passende KProtect-Erweiterung benötigt.</p></div><div class="portrait"><img src="Kay-KProtect.png" alt="Kay, das freundliche KProtect-Maskottchen" width="340" height="340"></div></section>
-<section class="section" id="schutz"><h2>Familienschutz mit Herz und Verstand.</h2><div class="features"><article class="feature"><h3>Webseitenfilter</h3><p>Unterstützung beim Blockieren unerwünschter Webseiten.</p></article><article class="feature"><h3>Kurzvideoschutz</h3><p>Gezielte Regeln für ablenkende Kurzvideo-Inhalte.</p></article><article class="feature"><h3>Werbefilter</h3><p>Filterung störender Werbung in unterstützten Browsern.</p></article><article class="feature"><h3>Familieneinstellungen</h3><p>Individuelle Einstellungen und geschützter Familienschlüssel.</p></article><article class="feature"><h3>Aktuelle Schutzlisten</h3><p>Automatische Aktualisierung der Schutzlisten.</p></article><article class="feature"><h3>Schutzübersicht</h3><p>Überprüfung wichtiger Schutzfunktionen.</p></article></div></section>
-<section class="section google" id="google"><h2>Wofür KProtect die Google-Verbindung verwendet</h2><div class="info"><p>Wenn eine Familie ihr Google-Konto für die E-Mail-Funktionen verbindet, fragt KProtect die Identitäts- und E-Mail-Adressberechtigung sowie die Berechtigung zum Senden von E-Mails an. Diese Verbindung dient den KProtect-E-Mail-Funktionen, beispielsweise Bestätigung, Familienschlüssel-Wiederherstellung und Sicherheitsbenachrichtigungen.</p><p>KProtect fordert keine Berechtigung zum Lesen vorhandener Gmail-Nachrichten an. Die Anmeldung findet bei Google statt; das normale Google-Passwort wird nicht in KProtect gespeichert.</p><p>Die Verbindung kann über die Einstellungen des <a href="https://myaccount.google.com/connections">Google-Kontos</a> widerrufen werden. Weitere Informationen findest du in unseren Datenschutzerklärungen.</p></div></section>
-<section class="section" id="datenschutz"><h2>Datenschutz und Nutzungsbedingungen</h2><div class="legal-links"><a href="https://github.com/KProtectFamily/KProtect-Updates/blob/main/PRIVACY-WINDOWS.md">Datenschutz – Windows</a><a href="https://github.com/KProtectFamily/KProtect-Updates/blob/main/PRIVACY.md">Datenschutz – Browser-Erweiterungen</a><a href="nutzungsbedingungen.html">Nutzungsbedingungen</a></div></section>
-<section class="section"><h2>Unsere Motivation</h2><div class="info"><p>Wir möchten Familien bei einem gesunden und verantwortungsvollen Umgang mit dem Internet unterstützen. KProtect ist eine technische Hilfe. Es kann keinen lückenlosen Schutz gewährleisten und ersetzt nicht die persönliche Begleitung durch Eltern.</p></div></section>
-</main><footer><div class="foot"><p><strong>KProtect</strong> – mit Herz und Verstand.</p><p><a href="mailto:kprotect.app@gmail.com">kprotect.app@gmail.com</a> · <a href="https://github.com/KProtectFamily/KProtect-Updates/blob/main/SUPPORT.md">Support</a></p></div></footer>
-</body></html>
+
+    <section class="hero">
+        <div>
+            <p class="tagline">Von Familie für Familie.</p>
+
+            <h1>Ein sichereres digitales Zuhause.</h1>
+
+            <p>
+                KProtect ist ein kostenloses Schutzprogramm für Windows.
+                Unser freundlicher Begleiter Kay hilft Familien dabei,
+                das Internet bewusst und sicherer zu nutzen.
+            </p>
+
+            <div class="actions">
+                <a class="button"
+                   href="https://github.com/KProtectFamily/KProtect-Updates/releases/latest">
+                    Windows-Download
+                </a>
+
+                <a href="#schutz">KProtect kennenlernen</a>
+            </div>
+
+            <p class="small">
+                Für Windows · Für den vollständigen Browser-Schutz wird
+                die passende KProtect-Erweiterung benötigt.
+            </p>
+        </div>
+
+        <div class="portrait">
+            <img src="Kay-KProtect.png"
+                 alt="Kay, das freundliche KProtect-Maskottchen"
+                 width="340"
+                 height="340">
+        </div>
+    </section>
+
+    <section class="section" id="schutz">
+
+        <h2>Familienschutz mit Herz und Verstand.</h2>
+
+        <div class="features">
+
+            <article class="feature">
+                <h3>Webseitenfilter</h3>
+                <p>
+                    Unterstützung beim Blockieren unerwünschter Webseiten.
+                </p>
+            </article>
+
+            <article class="feature">
+                <h3>Kurzvideoschutz</h3>
+                <p>
+                    Gezielte Regeln für ablenkende Kurzvideo-Inhalte.
+                </p>
+            </article>
+
+            <article class="feature">
+                <h3>Werbefilter</h3>
+                <p>
+                    Filterung störender Werbung in unterstützten Browsern.
+                </p>
+            </article>
+
+            <article class="feature">
+                <h3>Familieneinstellungen</h3>
+                <p>
+                    Individuelle Einstellungen und geschützter Familienschlüssel.
+                </p>
+            </article>
+
+            <article class="feature">
+                <h3>Aktuelle Schutzlisten</h3>
+                <p>
+                    Automatische Aktualisierung der Schutzlisten.
+                </p>
+            </article>
+
+            <article class="feature">
+                <h3>Schutzübersicht</h3>
+                <p>
+                    Überprüfung wichtiger Schutzfunktionen.
+                </p>
+            </article>
+
+        </div>
+
+    </section>
+
+    <section class="section google" id="google">
+
+        <h2>Wofür KProtect die Google-Verbindung verwendet</h2>
+
+        <div class="info">
+
+            <p>
+                Wenn eine Familie ihr Google-Konto für die E-Mail-Funktionen
+                verbindet, fragt KProtect die Identitäts- und
+                E-Mail-Adressberechtigung sowie die Berechtigung zum
+                Senden von E-Mails an.
+                Diese Verbindung dient den KProtect-E-Mail-Funktionen,
+                beispielsweise Bestätigung, Familienschlüssel-Wiederherstellung
+                und Sicherheitsbenachrichtigungen.
+            </p>
+
+            <p>
+                KProtect fordert keine Berechtigung zum Lesen vorhandener
+                Gmail-Nachrichten an. Die Anmeldung findet bei Google statt;
+                das normale Google-Passwort wird nicht in KProtect gespeichert.
+            </p>
+
+            <p>
+                Die Verbindung kann über die Einstellungen des
+                <a href="https://myaccount.google.com/connections">Google-Kontos</a>
+                widerrufen werden.
+                Weitere Informationen findest du in unseren Datenschutzerklärungen.
+            </p>
+
+        </div>
+
+    </section>
+
+    <section class="section" id="datenschutz">
+
+        <h2>Datenschutz und Nutzungsbedingungen</h2>
+
+        <div class="legal-links">
+
+            <a href="datenschutz.html">
+                Datenschutz – Windows
+            </a>
+
+            <a href="https://github.com/KProtectFamily/KProtect-Updates/blob/main/PRIVACY.md">
+                Datenschutz – Browser-Erweiterungen
+            </a>
+
+            <a href="nutzungsbedingungen.html">
+                Nutzungsbedingungen
+            </a>
+
+        </div>
+
+    </section>
+
+    <section class="section">
+
+        <h2>Unsere Motivation</h2>
+
+        <div class="info">
+            <p>
+                Wir möchten Familien bei einem gesunden und
+                verantwortungsvollen Umgang mit dem Internet unterstützen.
+                KProtect ist eine technische Hilfe.
+                Es kann keinen lückenlosen Schutz gewährleisten und ersetzt
+                nicht die persönliche Begleitung durch Eltern.
+            </p>
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+    <div class="foot">
+
+        <p>
+            <strong>KProtect</strong> – mit Herz und Verstand.
+        </p>
+
+        <p>
+            <a href="mailto:kprotect.app@gmail.com">
+                kprotect.app@gmail.com
+            </a>
+            ·
+            <a href="https://github.com/KProtectFamily/KProtect-Updates/blob/main/SUPPORT.md">
+                Support
+            </a>
+        </p>
+
+    </div>
+</footer>
+
+</body>
+</html>
