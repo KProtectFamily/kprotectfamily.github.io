@@ -303,8 +303,8 @@ footer {
 
             <div class="actions">
                 <a class="button"
-                   href="https://github.com/KProtectFamily/KProtect-Updates/releases/latest">
-                    Windows-Download
+                   href="https://github.com/KProtectFamily/KProtect-Updates/releases/tag/v1.0.30">
+                    Windows-Download 1.0.30
                 </a>
 
                 <a href="#schutz">KProtect kennenlernen</a>
@@ -383,7 +383,7 @@ footer {
         <div class="info">
 
             <p>
-                Wenn eine Familie ihr Google-Konto für die E-Mail-Funktionen
+                Wenn eine Familie ihr Google-Konto über OAuth für die E-Mail-Funktionen
                 verbindet, fragt KProtect die Identitäts- und
                 E-Mail-Adressberechtigung sowie die Berechtigung zum
                 Senden von E-Mails an.
@@ -393,14 +393,27 @@ footer {
             </p>
 
             <p>
-                KProtect fordert keine Berechtigung zum Lesen vorhandener
-                Gmail-Nachrichten an. Die Anmeldung findet bei Google statt;
+                Für die OAuth-Verbindung fordert KProtect keine Berechtigung zum Lesen
+                vorhandener Gmail-Nachrichten an. Die Anmeldung findet bei Google statt;
                 das normale Google-Passwort wird nicht in KProtect gespeichert.
             </p>
 
             <p>
-                Die Verbindung kann über die Einstellungen des
+                Die OAuth-Verbindung kann über die Einstellungen des
                 <a href="https://myaccount.google.com/connections">Google-Kontos</a>
+                widerrufen werden.
+            </p>
+
+            <p>
+                Ab Version 1.0.30 steht für geeignete Gmail-Konten auch eine
+                freiwillige Übergangslösung mit App-Passwort zur Verfügung.
+                Das App-Passwort wird erst nach Bestätigung im geschützten
+                Windows-Dienst verschlüsselt gespeichert und für den sicheren
+                SMTP-E-Mail-Versand verwendet. Ein separates Familien-E-Mail-Konto
+                wird empfohlen.
+                App-Passwörter haben weitergehende Berechtigungen als die reine
+                OAuth-Versandberechtigung. Sie können jederzeit in den
+                <a href="https://myaccount.google.com/apppasswords">Google-Kontoeinstellungen</a>
                 widerrufen werden.
                 Weitere Informationen findest du in unseren Datenschutzerklärungen.
             </p>
