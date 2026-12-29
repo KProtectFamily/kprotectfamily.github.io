@@ -12,7 +12,8 @@
 <main>
 <nav><a href="./">← Zurück zu KProtect</a></nav>
 <h1>Datenschutzerklärung – KProtect für Windows</h1>
-<p>Stand: 28.12.2026</p>
+<p>Stand: 29.12.2026 – Entwurf für Windows-Version 1.0.32</p>
+<p><strong>Entwurf – noch nicht veröffentlichen.</strong> Abschnitt 5.4 muss nach dem erfolgreich abgeschlossenen Funktionstest bestätigt werden. Die Angaben zur Verwendung und Weitergabe von Google-Daten, einschließlich KI-Nutzung, sind vor der Freigabe mit dem vollständigen Programmstand abzugleichen.</p>
 
 <h2>1. Verantwortlicher</h2>
 <p>Leo Karcher<br>Projekt: KProtect<br>E-Mail: <a href="mailto:kprotect.app@gmail.com">kprotect.app@gmail.com</a></p>
@@ -53,11 +54,29 @@
 <p>Die verbundenen E-Mail-Adressen, erforderlichen Autorisierungsdaten, Kontozuordnungen und Einstellungen zur E-Mail-Funktion werden lokal verarbeitet. Bei der Einrichtung von Vertrauenspersonen werden außerdem die hierfür erforderlichen Namen, E-Mail-Adressen, Bestätigungsinformationen und vereinbarten Optionen lokal verarbeitet.</p>
 
 <h3>5.1 Verbindung über Google OAuth</h3>
-<p>Bei der OAuth-Verbindung findet die Anmeldung bei Google statt. Google-Zugangstokens werden im hierfür vorgesehenen geschützten Windows-Speicher verschlüsselt abgelegt.</p>
-<p>KProtect verwendet die Google-Berechtigungen <code>gmail.send</code>, <code>openid</code> und <code>email</code> zur Identifikation der verbundenen E-Mail-Adresse und zum Versand der vorgesehenen Nachrichten.</p>
-<p>Bei dieser OAuth-Verbindung fordert KProtect keine Berechtigung zum Lesen vorhandener E-Mails im Gmail-Postfach an.</p>
-<p>Google-Nutzerdaten werden durch KProtect nicht für Werbung verwendet oder verkauft. Die Verwendung von Daten aus Google-APIs erfolgt gemäß der Google API Services User Data Policy, einschließlich der Limited-Use-Anforderungen.</p>
-<p>Die OAuth-Autorisierung kann über die <a href="https://myaccount.google.com/connections">Verbindungen des verbundenen Google-Kontos</a> widerrufen werden.</p>
+<p>Bei der optionalen OAuth-Verbindung findet die Anmeldung und Berechtigungsfreigabe direkt bei Google statt. KProtect benötigt hierfür nicht das normale Google-Kontopasswort.</p>
+<h4>Welche Google-Nutzerdaten werden verarbeitet?</h4>
+<ul>
+<li>Die von Google bestätigte E-Mail-Adresse und die eindeutige Google-Kontokennung (Subject, „sub“) zur Identifikation des verbundenen Kontos.</li>
+<li>Die Information, ob Google die E-Mail-Adresse bestätigt hat, zur Überprüfung der Kontozuordnung.</li>
+<li>OAuth-Zugangs- und Aktualisierungstokens (Access Token und Refresh Token), gegebenenfalls ein ID-Token sowie dazugehörige technische Informationen, insbesondere der gewährte Berechtigungsumfang, Gültigkeits- und Zeitinformationen. Diese Daten werden für die technische Autorisierung und Aufrechterhaltung der Verbindung benötigt.</li>
+<li>Der Zeitpunkt der erfolgreichen Kontoprüfung sowie die für die E-Mail-Funktionen erforderliche lokale Kontozuordnung und der Status des Willkommensversands.</li>
+</ul>
+<h4>Wofür werden die Google-Berechtigungen benötigt?</h4>
+<ul>
+<li><code>openid</code>: Identifikation des Google-Kontos über OpenID Connect.</li>
+<li><code>email</code>: Ermittlung und Prüfung der mit dem verbundenen Google-Konto verknüpften E-Mail-Adresse.</li>
+<li><code>https://www.googleapis.com/auth/gmail.send</code>: Versand der von KProtect vorgesehenen Bestätigungs-, Wiederherstellungs-, Sicherheits- und weiteren freiwillig eingerichteten E-Mails über das verbundene Google-Konto.</li>
+</ul>
+<p>KProtect fordert keine OAuth-Berechtigung zum Abrufen vorhandener Nachrichten, zum Lesen des Gmail-Postfachs, zum Ändern oder Löschen von Gmail-Nachrichten an. Die von KProtect erzeugten E-Mail-Inhalte und lokalen Schutzberichte stammen aus den jeweiligen KProtect-Funktionen und nicht aus einer Auswertung des Gmail-Postfachs.</p>
+<h4>Wie werden diese Daten geschützt?</h4>
+<p>Der Austausch mit den Google-OAuth- und Gmail-API-Diensten erfolgt über HTTPS/TLS. Neue OAuth-Zugangsdaten werden während der Einrichtung zunächst vorübergehend im Arbeitsspeicher verarbeitet. Der von KProtect erzeugte E-Mail-Bestätigungscode ist zehn Minuten gültig. Die geprüfte Kontoidentität und die für die laufende Verbindung erforderlichen Tokens werden nach erfolgreicher Bestätigung lokal im Windows-Schutzdienst gespeichert.</p>
+<p>Der OAuth-Kontospeicher wird mithilfe der Windows-Datenschutzschnittstelle DPAPI im Sicherheitskontext des Windows-Dienstes verschlüsselt. Windows-Zugriffsrechte beschränken den Zugriff auf den geschützten Speicher. Die Kontoverwaltung innerhalb der Anwendung erfordert den Familienschlüssel. Diese Maßnahmen bieten keinen absoluten Schutz vor einem vollständig kompromittierten System oder Personen mit entsprechenden Administratorrechten.</p>
+<h4>Zweckbindung und Weitergabe</h4>
+<p>KProtect nutzt die aus Google-APIs erhaltenen Daten ausschließlich für die sichtbaren, von der Familie eingerichteten E-Mail-Funktionen und die hierfür notwendige Kontoverwaltung und Sicherheit. Google-Nutzerdaten werden nicht verkauft, für personalisierte Werbung oder für die Erstellung von Werbeprofilen verwendet. Sie werden nicht an Werbeplattformen, Datenhändler oder externe KI-Dienste übermittelt und nicht für das Training allgemeiner KI-Modelle genutzt.</p>
+<p>Die für die Anmeldung, Kontoprüfung und den Versand erforderlichen Daten werden an Google übermittelt. Absender- und Nachrichteninformationen werden für den vorgesehenen Versand an die ausgewählten Empfänger und gegebenenfalls deren E-Mail-Dienste übermittelt. Die OAuth-Tokens dienen der Autorisierung gegenüber Google und werden nicht als Bestandteil der Nachrichten an Empfänger weitergegeben. Weitere Informationen zur Nachrichtenverarbeitung stehen in Abschnitt 5.3.</p>
+<p>Die Verwendung und Weitergabe von Daten aus Google-APIs erfolgt gemäß der <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, einschließlich der Limited-Use-Anforderungen.</p>
+<p>Die OAuth-Autorisierung kann jederzeit unabhängig von KProtect unter <a href="https://myaccount.google.com/connections">Google-Kontoverbindungen</a> widerrufen werden. Zur lokalen Datenlöschung siehe Abschnitt 5.4.</p>
 
 <h3>5.2 Alternative Gmail-Verbindung über SMTP mit App-Passwort</h3>
 <p>Die SMTP-Verbindung ist eine freiwillige Übergangslösung für geeignete Gmail-Konten, bei denen die Bestätigung in zwei Schritten aktiviert ist und Google die Erstellung eines App-Passworts ermöglicht. Sie ist von der Google-OAuth-Verbindung getrennt. KProtect empfiehlt langfristig die OAuth-Verbindung und für die Übergangslösung möglichst ein separates Familien-E-Mail-Konto.</p>
@@ -84,6 +103,22 @@
 <li><a href="https://policies.google.com/privacy/frameworks?hl=de">Google: Grundlagen für Datenübermittlungen</a></li>
 </ul>
 
+<h3>5.4 Verbindung trennen, Speicherdauer und Löschung</h3>
+<p>Die dauerhaft gespeicherten OAuth-Kontodaten und Autorisierungsinformationen werden für die Dauer der eingerichteten Verbindung benötigt. Sie bleiben lokal verschlüsselt gespeichert, bis der Datensatz ersetzt oder gelöscht wird. Es gilt für diese Kontodaten keine automatische 60-Tage-Frist; diese Frist bezieht sich auf das Schutzprotokoll (siehe Abschnitt 6). Bei einem Wechsel von OAuth zu SMTP kann ein bisheriger OAuth-Datensatz zunächst im geschützten lokalen Speicher verbleiben. Der Datensatz wird bei aktiver SMTP-Verbindung nicht für diesen Nachrichtenversand eingesetzt.</p>
+<p>Auch die SMTP-Kontodaten bleiben für den vorgesehenen automatischen E-Mail-Versand verschlüsselt gespeichert, bis sie ersetzt, beim erfolgreichen Wechsel zu OAuth entfernt oder gelöscht werden. Beim bloßen Widerruf einer Berechtigung im Google-Konto können die lokalen Kontodatensätze bis zum Trennen beziehungsweise Löschen weiterhin gespeichert bleiben.</p>
+<h4>Lokale Trennung ab Windows-Version 1.0.32</h4>
+<p>In der Windows-Anwendung kann über das Einstellungszimmer → E-Mail-Zimmer → Verbindungsstatus → „Familien-E-Mail trennen“ die eingerichtete Familien-E-Mail getrennt werden. Hierzu sind eine Bestätigung und die Prüfung des Familienschlüssels erforderlich.</p>
+<p>Bei einer erfolgreich abgeschlossenen Trennung entfernt der Windows-Schutzdienst die aktiven lokal gespeicherten OAuth- und SMTP-Kontodatensätze einschließlich der dort gespeicherten E-Mail-Adresse, Kontokennung und Zugangsdaten. Der zugehörige Google-Zwischenspeicher des Dienstes und noch offene Einrichtungsbestätigungen werden bereinigt. Auch ein gegebenenfalls nicht mehr aktiv verwendeter OAuth-Datensatz wird berücksichtigt, damit eine frühere Verbindung nicht unbeabsichtigt erneut verwendet wird.</p>
+<p>Sofern ein gespeicherter OAuth-Token vorliegt, versucht KProtect zusätzlich, den Zugriff gegenüber Google zu widerrufen. Dieser Widerruf kann auch andere Installationen von KProtect betreffen, die mit demselben Konto und derselben Autorisierung eingerichtet sind. Wenn Google den Widerruf nicht bestätigt, kann die lokale Trennung trotzdem erfolgreich abgeschlossen werden. In diesem Fall informiert KProtect darüber, dass der Zugriff zusätzlich im Google-Konto unter <a href="https://myaccount.google.com/connections">Google-Kontoverbindungen</a> entfernt werden muss.</p>
+<p>Ein zuvor für KProtect erstelltes Google-App-Passwort wird bei der Trennung lokal entfernt. Der Widerruf dieses App-Passworts bei Google erfolgt durch den Kontoinhaber unter <a href="https://myaccount.google.com/apppasswords">Google-App-Passwörter</a>.</p>
+<p>Ohne eine erneut eingerichtete und funktionsfähige Familien-E-Mail stehen die davon abhängigen Funktionen, insbesondere E-Mail-Wiederherstellung, Sicherheitsnachrichten und E-Mail-Schutzberichte, nicht zur Verfügung. Der Familienschlüssel, die allgemeinen Familien- und Schutzeinstellungen und die lokalen Schutzprotokolle werden durch das Trennen nicht gelöscht.</p>
+<p>Die Trennfunktion ist auf die gespeicherten Zugangsdaten und Kontodatensätze der E-Mail-Verbindung ausgerichtet. Andere lokale Einstellungen, beispielsweise zuvor eingerichtete Vertrauenspersonen, kontogebundene Zustimmungen oder zugehörige Kontoreferenzen, können weiterhin gespeichert sein. Die entsprechenden Funktionen und Einstellungen können gesondert verwaltet werden. Eine vollständige Löschung aller übrigen lokalen Familien- oder Kontoreferenzen wird durch das Trennen allein nicht zugesagt.</p>
+<p>Wird die Trennung nicht erfolgreich bestätigt, kann es erforderlich sein, den Verbindungsstatus zu prüfen und den Vorgang erneut auszuführen. Ist der Schutzdienst nicht erreichbar, kann KProtect die lokale Löschung nicht bestätigen.</p>
+<h4>Wie können betroffene Personen eine weitergehende Löschung verlangen?</h4>
+<p>Bei Fragen oder zur Ausübung eines bestehenden Löschungsrechts kann eine Anfrage an <a href="mailto:kprotect.app@gmail.com">kprotect.app@gmail.com</a> gesendet werden, beispielsweise mit dem Betreff „KProtect – Löschung meiner Daten“. Bitte beschreibt, welche Daten beziehungsweise welche Funktion betroffen ist. Sendet keine Familienschlüssel, Google-Passwörter, OAuth-Tokens oder App-Passwörter.</p>
+<p>Da die Kontodaten und Schutzeinstellungen überwiegend lokal auf dem jeweiligen Gerät gespeichert werden, können sie nicht generell aus der Ferne durch den KProtect-Entwickler gelöscht werden. Auf Anfrage kann erklärt werden, welche Schritte auf dem eigenen Gerät notwendig sind und welche Daten gegebenenfalls gesondert gelöscht werden müssen. Die gesetzlichen Rechte betroffener Personen bleiben unberührt (siehe Abschnitt 10).</p>
+<p>Bereits versandte E-Mails, Kopien in Postfächern der Empfänger, externe Sicherungen und von Google selbst gespeicherte Daten werden durch das Trennen nicht automatisch gelöscht. Diese Daten müssen, soweit möglich, über den jeweiligen E-Mail-Dienst beziehungsweise den jeweiligen Speicher verwaltet werden.</p>
+
 <h2>6. Schutzprotokoll und Speicherdauer</h2>
 <p>Das lokale Schutzprotokoll berücksichtigt Schutzereignisse der vergangenen 60 Tage.</p>
 <p>Ab der Windows-Version 1.0.18 werden neue Schutzprotokolle lokal durch den Windows-Dienst verschlüsselt gespeichert.</p>
@@ -98,9 +133,7 @@
 <p>Das Lebenszeichen enthält keine aufgerufenen Webseiten oder Domainnamen.</p>
 <p>Andere lokale Familien- und Schutzeinstellungen können gespeichert bleiben, solange sie für die eingerichteten Funktionen benötigt werden.</p>
 <p>Bei Aktualisierungen und Deinstallationen können lokale Einstellungen erhalten bleiben.</p>
-<p>Die SMTP-Kontodaten bleiben für den vorgesehenen automatischen E-Mail-Versand verschlüsselt gespeichert, bis sie durch eine neu bestätigte SMTP-Verbindung ersetzt, beim erfolgreichen Wechsel zu OAuth entfernt oder anderweitig gelöscht werden. Beim Wechsel von OAuth zu SMTP kann der bisherige geschützte OAuth-Datensatz lokal gespeichert bleiben, wird während der aktiven SMTP-Verbindung jedoch nicht für den Versand verwendet.</p>
-<p>Die Google-OAuth-Autorisierung und das App-Passwort können unabhängig voneinander wie in Abschnitt 5 beschrieben bei Google widerrufen werden. Wird eine gespeicherte Berechtigung bei Google widerrufen, bedeutet dies nicht zwangsläufig eine sofortige Löschung des lokal gespeicherten Datensatzes. Für Fragen zur Entfernung verbleibender lokaler Daten steht die Kontaktadresse in Abschnitt 11 zur Verfügung. Beim Wechsel der Versandmethode wird empfohlen, die nicht mehr benötigte Berechtigung bei Google zu widerrufen.</p>
-<p>Bereits versandte E-Mails und Nachrichtenkopien in Postfächern werden durch einen Wechsel, Widerruf oder die Deinstallation von KProtect nicht automatisch gelöscht. Für deren Verwaltung gelten die Einstellungen und Datenschutzinformationen der beteiligten E-Mail-Dienste.</p>
+<p>Für die Speicherdauer der Google-OAuth- und SMTP-Kontodaten sowie die Möglichkeiten zum Widerruf und zur lokalen Löschung gilt Abschnitt 5.4. Beim Wechsel der Versandmethode wird empfohlen, die nicht mehr benötigte Berechtigung bei Google zu widerrufen. Die 60-Tage-Frist des Schutzprotokolls gilt nicht für die gespeicherten E-Mail-Kontodatensätze oder für bereits versandte Nachrichten.</p>
 
 <h2>7. Updates und externe Dienste</h2>
 <p>KProtect kann Schutzlisten und Softwareaktualisierungen über das Internet beziehen.</p>
